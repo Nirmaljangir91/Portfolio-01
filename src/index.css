@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-onyx: #0a100d;
+  --color-surface: #121815;
+  --color-dust: #d6d5c9;
+  --color-ash: #b9baa3;
+  --color-border-subtle: rgba(185, 186, 163, 0.2);
+  --color-accent: #a22c29;
+  --color-accent-hover: #902923;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-onyx);
+    color: var(--color-dust);
+    scroll-padding-top: 84px;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-onyx);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(162, 44, 41, 0.11), transparent 65%),
+      radial-gradient(circle at 85% 30%, rgba(185, 186, 163, 0.04), transparent 45%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Native CSS scrollspy with IntersectionObserver fallback class */
+.nav-scrollspy {
+  scroll-target-group: auto;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:is(:target-current, .target-current) {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.nav-link:is(:target-current, .target-current)::after {
+  transform: scaleX(1);
+}
+
+/* Subtle pulsing status indicator honoring reduced motion */
+@keyframes status-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.status-ping {
+  animation: status-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .status-ping {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Deferred form validation styling (:user-invalid with :is() fallback) */
+.field-error {
+  display: none;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px rgba(162, 44, 41, 0.35);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+  display: flex;
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(185, 186, 163, 0.45);
+}
+
+/* Accessible screen-reader-only utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
